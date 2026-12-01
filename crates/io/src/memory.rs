@@ -355,9 +355,13 @@ fn resolve_budget_credited(platform: Platform, snapshot: MemorySnapshot, caller_
     let commit = snapshot.commit_headroom;
 
     // The room measured memory leaves; with neither measurement known only the platform cap bounds.
-    let measured_room = match (ram.map(ram_hard_room), commit.map(commit_hard_room)) {
-        (Some(r), Some(c)) => Some(r.min(c)),
-        (r, c) => r.or(c),
+    // Fork (`fork_psd_memory`): desktop hard limit uses installed RAM instead of currently free RAM.
+    let ram_room = ram.map(|a| crate::fork_psd_memory::desktop_ram_hard_room(a, ram_hard_room(a)));
+    let (measured_room, from_installed) = match (ram_room, commit.map(commit_hard_room)) {
+        (Some((r, _)), Some(c)) if c <= r => (Some(c), false),
+        (Some((r, fi)), _) => (Some(r), fi),
+        (None, Some(c)) => (Some(c), false),
+        (None, None) => (None, false),
     };
     let mut hard = measured_room.map_or(platform_cap, |room| room.min(platform_cap));
     let commit_soft = commit.map(commit_soft_room);
@@ -383,7 +387,7 @@ fn resolve_budget_credited(platform: Platform, snapshot: MemorySnapshot, caller_
         (None, Some(c)) => Some(c),
         (Some(a), Some(c)) => Some(a.min(c)),
     }
-    .filter(|_| measured_room.is_some_and(|room| room < platform_cap) && hard >= machine_limit);
+    .filter(|_| !from_installed && measured_room.is_some_and(|room| room < platform_cap) && hard >= machine_limit);
 
     MemoryBudget { soft_limit: soft, hard_limit: hard, available_ram: ram, warning_threshold, measured_free }
 }
