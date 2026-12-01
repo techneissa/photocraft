@@ -289,7 +289,7 @@ version = "1.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
 dependencies = [
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -300,7 +300,7 @@ checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
 dependencies = [
  "anstyle",
  "once_cell_polyfill",
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -331,7 +331,7 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "parking_lot",
  "percent-encoding",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
  "wl-clipboard-rs",
  "x11rb",
 ]
@@ -775,6 +775,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "brotli"
+version = "9.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
+dependencies = [
+ "alloc-no-stdlib 3.0.0",
+ "alloc-stdlib 0.3.0",
+ "brotli-decompressor 6.3.2",
+]
+
+[[package]]
 name = "brotli-decompressor"
 version = "5.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -828,9 +839,9 @@ dependencies = [
 
 [[package]]
 name = "byteorder"
-version = "1.5.0"
+version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
+checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
 
 [[package]]
 name = "byteorder-lite"
@@ -988,7 +999,7 @@ dependencies = [
  "maybe-owned",
  "rustix 1.1.6",
  "rustix-linux-procfs",
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
  "winx",
 ]
 
@@ -1447,7 +1458,7 @@ dependencies = [
 [[package]]
 name = "craft"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-automation",
  "craft-behavior",
@@ -1488,7 +1499,7 @@ dependencies = [
 [[package]]
 name = "craft-affinity"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "crc32fast",
  "flate2",
@@ -1509,18 +1520,19 @@ dependencies = [
 [[package]]
 name = "craft-appkit"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "block2 0.6.2",
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
+ "objc2-core-graphics",
  "objc2-foundation 0.3.2",
 ]
 
 [[package]]
 name = "craft-atomic"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "rustix 1.1.6",
 ]
@@ -1528,7 +1540,7 @@ dependencies = [
 [[package]]
 name = "craft-automation"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "base64 0.23.1",
  "craft-behavior",
@@ -1553,7 +1565,7 @@ dependencies = [
 [[package]]
 name = "craft-behavior"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "accesskit",
  "bitflags 2.13.2",
@@ -1571,7 +1583,7 @@ dependencies = [
 [[package]]
 name = "craft-browse"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-behavior",
  "craft-docpath",
@@ -1589,7 +1601,7 @@ dependencies = [
 [[package]]
 name = "craft-cloud-ui"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "egui",
 ]
@@ -1597,7 +1609,7 @@ dependencies = [
 [[package]]
 name = "craft-cms"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "md-5",
  "rayon",
@@ -1606,12 +1618,12 @@ dependencies = [
 [[package]]
 name = "craft-codepage"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 
 [[package]]
 name = "craft-color"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "serde",
 ]
@@ -1619,7 +1631,7 @@ dependencies = [
 [[package]]
 name = "craft-color-transform"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-cms",
  "craft-color",
@@ -1629,10 +1641,11 @@ dependencies = [
 [[package]]
 name = "craft-color-ui"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-behavior",
  "craft-cms",
+ "craft-drawingml",
  "craft-host",
  "craft-i18n",
  "craft-keymap",
@@ -1649,23 +1662,33 @@ dependencies = [
 [[package]]
 name = "craft-control"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-ai-agents",
  "craft-atomic",
+ "craft-control-protocol",
  "craft-flags",
  "craft-platform",
  "dirs",
- "getrandom 0.3.4",
  "log",
  "serde",
  "serde_json",
 ]
 
 [[package]]
+name = "craft-control-protocol"
+version = "0.1.0"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
+dependencies = [
+ "getrandom 0.3.4",
+ "serde_json",
+ "subtle",
+]
+
+[[package]]
 name = "craft-crs"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-metadata",
  "craft-xml",
@@ -1675,7 +1698,7 @@ dependencies = [
 [[package]]
 name = "craft-crw"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "thiserror 2.0.21",
 ]
@@ -1683,7 +1706,7 @@ dependencies = [
 [[package]]
 name = "craft-dds"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "rayon",
 ]
@@ -1691,7 +1714,7 @@ dependencies = [
 [[package]]
 name = "craft-develop"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-color",
  "craft-color-transform",
@@ -1706,7 +1729,7 @@ dependencies = [
 [[package]]
 name = "craft-develop-model"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-geom",
  "craft-metadata",
@@ -1718,7 +1741,7 @@ dependencies = [
 [[package]]
 name = "craft-dialogs"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "block2 0.6.2",
  "craft-appkit",
@@ -1744,7 +1767,7 @@ dependencies = [
 [[package]]
 name = "craft-docpath"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "serde",
 ]
@@ -1752,7 +1775,7 @@ dependencies = [
 [[package]]
 name = "craft-draw"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-behavior",
  "craft-color-ui",
@@ -1769,14 +1792,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "craft-drawingml"
+version = "0.1.0"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
+dependencies = [
+ "chrono",
+ "craft-xml",
+ "kurbo 0.13.1",
+ "log",
+ "serde",
+]
+
+[[package]]
 name = "craft-eps"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 
 [[package]]
 name = "craft-file-formats"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-eps",
  "craft-idml",
@@ -1794,7 +1829,7 @@ dependencies = [
 [[package]]
 name = "craft-flags"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-atomic",
  "dirs",
@@ -1804,7 +1839,7 @@ dependencies = [
 [[package]]
 name = "craft-font-catalog"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "fontique",
  "harfrust 0.13.3",
@@ -1819,7 +1854,7 @@ dependencies = [
 [[package]]
 name = "craft-font-manager"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-behavior",
  "craft-font-catalog",
@@ -1839,7 +1874,7 @@ dependencies = [
 [[package]]
 name = "craft-font-os-windows"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "windows-registry",
  "windows-sys 0.61.2",
@@ -1848,7 +1883,7 @@ dependencies = [
 [[package]]
 name = "craft-font-store"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "cap-primitives",
  "craft-atomic",
@@ -1871,12 +1906,12 @@ dependencies = [
 [[package]]
 name = "craft-fonts-build"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 
 [[package]]
 name = "craft-geom"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "serde",
 ]
@@ -1884,7 +1919,7 @@ dependencies = [
 [[package]]
 name = "craft-heif"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "heic-rs",
  "rayon",
@@ -1893,7 +1928,7 @@ dependencies = [
 [[package]]
 name = "craft-host"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "bitflags 2.13.2",
  "craft-i18n",
@@ -1906,8 +1941,10 @@ dependencies = [
 [[package]]
 name = "craft-i18n"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
+ "brotli 9.1.3",
+ "brotli-decompressor 6.3.2",
  "chrono",
  "fixed_decimal",
  "icu_calendar",
@@ -1934,7 +1971,7 @@ dependencies = [
 [[package]]
 name = "craft-idml"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-xml",
  "craft-zip",
@@ -1944,7 +1981,7 @@ dependencies = [
 [[package]]
 name = "craft-image-codecs"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-dds",
  "craft-heif",
@@ -1972,7 +2009,7 @@ dependencies = [
 [[package]]
 name = "craft-imaging"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-behavior",
  "craft-color-ui",
@@ -1990,12 +2027,12 @@ dependencies = [
 [[package]]
 name = "craft-ipp"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 
 [[package]]
 name = "craft-jpeg"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "thiserror 2.0.21",
 ]
@@ -2003,7 +2040,7 @@ dependencies = [
 [[package]]
 name = "craft-keymap"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-host",
  "craft-i18n",
@@ -2018,7 +2055,7 @@ dependencies = [
 [[package]]
 name = "craft-kra"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-xml",
  "craft-zip",
@@ -2028,7 +2065,7 @@ dependencies = [
 [[package]]
 name = "craft-layers"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-behavior",
  "craft-i18n",
@@ -2042,7 +2079,7 @@ dependencies = [
 [[package]]
 name = "craft-menu"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-behavior",
  "craft-host",
@@ -2060,7 +2097,7 @@ dependencies = [
 [[package]]
 name = "craft-metadata"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "brotli-decompressor 6.3.2",
  "chrono",
@@ -2070,9 +2107,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "craft-nightly"
+version = "0.1.0"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
+dependencies = [
+ "uds_windows",
+ "winsafe",
+]
+
+[[package]]
 name = "craft-ora"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-xml",
  "craft-zip",
@@ -2082,7 +2128,7 @@ dependencies = [
 [[package]]
 name = "craft-pages"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-behavior",
  "craft-keymap",
@@ -2098,7 +2144,7 @@ dependencies = [
 [[package]]
 name = "craft-pcraft-bundle"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "blake3",
  "craft-atomic",
@@ -2111,7 +2157,7 @@ dependencies = [
 [[package]]
 name = "craft-pcraft-format"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "flate2",
  "serde",
@@ -2122,7 +2168,7 @@ dependencies = [
 [[package]]
 name = "craft-pdf"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "bytemuck",
  "flate2",
@@ -2137,7 +2183,7 @@ dependencies = [
 [[package]]
 name = "craft-pdn"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "flate2",
  "thiserror 2.0.21",
@@ -2146,12 +2192,12 @@ dependencies = [
 [[package]]
 name = "craft-platform"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "async-channel",
  "async-io",
  "async-process",
- "core-graphics2",
+ "craft-appkit",
  "craft-atomic",
  "craft-docpath",
  "craft-host",
@@ -2161,6 +2207,8 @@ dependencies = [
  "js-sys",
  "log",
  "objc2-app-kit 0.3.2",
+ "objc2-core-foundation",
+ "objc2-core-graphics",
  "rfd",
  "serde",
  "serde_json",
@@ -2177,7 +2225,7 @@ dependencies = [
 [[package]]
 name = "craft-plist"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "thiserror 2.0.21",
 ]
@@ -2185,7 +2233,7 @@ dependencies = [
 [[package]]
 name = "craft-print"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-behavior",
  "craft-host",
@@ -2209,7 +2257,7 @@ dependencies = [
 [[package]]
 name = "craft-psd"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "encoding_rs",
  "flate2",
@@ -2220,7 +2268,7 @@ dependencies = [
 [[package]]
 name = "craft-quit"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "dispatch2",
  "egui",
@@ -2233,7 +2281,7 @@ dependencies = [
 [[package]]
 name = "craft-raw"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "chrono",
  "craft-crw",
@@ -2251,7 +2299,7 @@ dependencies = [
 [[package]]
 name = "craft-review"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "base64 0.23.1",
  "craft-behavior",
@@ -2270,7 +2318,7 @@ dependencies = [
 [[package]]
 name = "craft-settings"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-atomic",
  "craft-host",
@@ -2287,7 +2335,7 @@ dependencies = [
 [[package]]
 name = "craft-svg"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-image-codecs",
  "craft-xml",
@@ -2308,7 +2356,7 @@ dependencies = [
 [[package]]
 name = "craft-table"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-behavior",
  "craft-keymap",
@@ -2320,12 +2368,17 @@ dependencies = [
 [[package]]
 name = "craft-testkit"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
+dependencies = [
+ "rustix 1.1.6",
+ "tempfile",
+ "toml",
+]
 
 [[package]]
 name = "craft-text"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-behavior",
  "craft-font-manager",
@@ -2348,7 +2401,7 @@ dependencies = [
 [[package]]
 name = "craft-theme"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "bitflags 2.13.2",
  "craft-tracked",
@@ -2363,7 +2416,7 @@ dependencies = [
 [[package]]
 name = "craft-theme-editor"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-behavior",
  "craft-theme",
@@ -2374,7 +2427,7 @@ dependencies = [
 [[package]]
 name = "craft-theme-store"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-atomic",
  "craft-behavior",
@@ -2389,7 +2442,7 @@ dependencies = [
 [[package]]
 name = "craft-tiff"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "serde",
  "thiserror 2.0.21",
@@ -2399,7 +2452,7 @@ dependencies = [
 [[package]]
 name = "craft-time"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "serde",
  "thiserror 2.0.21",
@@ -2408,7 +2461,7 @@ dependencies = [
 [[package]]
 name = "craft-timeline"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-behavior",
  "craft-keymap",
@@ -2423,7 +2476,7 @@ dependencies = [
 [[package]]
 name = "craft-tracked"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "serde",
 ]
@@ -2431,7 +2484,7 @@ dependencies = [
 [[package]]
 name = "craft-ui"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-cloud-ui",
  "craft-ui-canvas",
@@ -2445,9 +2498,10 @@ dependencies = [
 [[package]]
 name = "craft-ui-canvas"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-behavior",
+ "craft-font-catalog",
  "craft-i18n",
  "craft-keymap",
  "craft-theme",
@@ -2461,7 +2515,7 @@ dependencies = [
 [[package]]
 name = "craft-ui-contract"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "accesskit",
  "craft-behavior",
@@ -2503,7 +2557,7 @@ dependencies = [
 [[package]]
 name = "craft-ui-macros"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -2514,7 +2568,7 @@ dependencies = [
 [[package]]
 name = "craft-ui-panels"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-behavior",
  "craft-host",
@@ -2532,7 +2586,7 @@ dependencies = [
 [[package]]
 name = "craft-ui-patterns"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-behavior",
  "craft-host",
@@ -2553,7 +2607,7 @@ dependencies = [
 [[package]]
 name = "craft-ui-shell"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-behavior",
  "craft-host",
@@ -2573,7 +2627,7 @@ dependencies = [
 [[package]]
 name = "craft-ui-widgets"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-behavior",
  "craft-host",
@@ -2592,13 +2646,15 @@ dependencies = [
 [[package]]
 name = "craft-update"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
+ "base64 0.22.1",
  "chrono",
  "craft-host",
  "craft-theme",
  "craft-ui",
  "dunce",
+ "ed25519-dalek",
  "egui",
  "flate2",
  "image",
@@ -2611,6 +2667,7 @@ dependencies = [
  "sha2 0.10.9",
  "tar",
  "tempfile",
+ "toml",
  "ureq",
  "verifysign",
  "winreg",
@@ -2621,7 +2678,7 @@ dependencies = [
 [[package]]
 name = "craft-win32"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "winsafe",
 ]
@@ -2629,7 +2686,7 @@ dependencies = [
 [[package]]
 name = "craft-window"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "craft-appkit",
  "craft-atomic",
@@ -2661,7 +2718,7 @@ dependencies = [
 [[package]]
 name = "craft-xcf"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "flate2",
  "thiserror 2.0.21",
@@ -2670,7 +2727,7 @@ dependencies = [
 [[package]]
 name = "craft-xml"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "quick-xml 0.41.0",
  "serde",
@@ -2680,7 +2737,7 @@ dependencies = [
 [[package]]
 name = "craft-zip"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "flate2",
  "thiserror 2.0.21",
@@ -2805,6 +2862,33 @@ name = "cursor-icon"
 version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f27ae1dd37df86211c42e150270f82743308803d90a6f6e6651cd730d5e1732f"
+
+[[package]]
+name = "curve25519-dalek"
+version = "4.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "97fb8b7c4503de7d6ae7b42ab72a5a59857b4c937ec27a3d4539dba95b5ab2be"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.2.17",
+ "curve25519-dalek-derive",
+ "digest 0.10.7",
+ "fiat-crypto",
+ "rustc_version",
+ "subtle",
+ "zeroize",
+]
+
+[[package]]
+name = "curve25519-dalek-derive"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f46882e17999c6cc590af592290432be3bce0428cb0d5f8b6715e4dc7b383eb3"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
 
 [[package]]
 name = "darling"
@@ -2940,7 +3024,7 @@ dependencies = [
  "libc",
  "option-ext",
  "redox_users",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3109,7 +3193,7 @@ dependencies = [
 [[package]]
 name = "ecolor"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564"
+source = "git+https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531f89717e461c0f387dd1f9649553f9321"
 dependencies = [
  "bytemuck",
  "emath",
@@ -3117,9 +3201,33 @@ dependencies = [
 ]
 
 [[package]]
+name = "ed25519"
+version = "2.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "115531babc129696a58c64a4fef0a8bf9e9698629fb97e9e40767d235cfbcd53"
+dependencies = [
+ "pkcs8",
+ "signature",
+]
+
+[[package]]
+name = "ed25519-dalek"
+version = "2.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "70e796c081cee67dc755e1a36a0a172b897fab85fc3f6bc48307991f64e4eca9"
+dependencies = [
+ "curve25519-dalek",
+ "ed25519",
+ "serde",
+ "sha2 0.10.9",
+ "subtle",
+ "zeroize",
+]
+
+[[package]]
 name = "eframe"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564"
+source = "git+https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531f89717e461c0f387dd1f9649553f9321"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -3156,7 +3264,7 @@ dependencies = [
 [[package]]
 name = "egui"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564"
+source = "git+https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531f89717e461c0f387dd1f9649553f9321"
 dependencies = [
  "accesskit",
  "ahash",
@@ -3177,7 +3285,7 @@ dependencies = [
 [[package]]
 name = "egui-wgpu"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564"
+source = "git+https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531f89717e461c0f387dd1f9649553f9321"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -3196,7 +3304,7 @@ dependencies = [
 [[package]]
 name = "egui-winit"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564"
+source = "git+https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531f89717e461c0f387dd1f9649553f9321"
 dependencies = [
  "accesskit_winit",
  "arboard",
@@ -3222,7 +3330,7 @@ dependencies = [
 [[package]]
 name = "egui_extras"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564"
+source = "git+https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531f89717e461c0f387dd1f9649553f9321"
 dependencies = [
  "ahash",
  "egui",
@@ -3236,7 +3344,7 @@ dependencies = [
 [[package]]
 name = "egui_glow"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564"
+source = "git+https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531f89717e461c0f387dd1f9649553f9321"
 dependencies = [
  "bytemuck",
  "egui",
@@ -3249,7 +3357,7 @@ dependencies = [
 [[package]]
 name = "egui_kittest"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564"
+source = "git+https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531f89717e461c0f387dd1f9649553f9321"
 dependencies = [
  "dify",
  "eframe",
@@ -3275,7 +3383,7 @@ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 [[package]]
 name = "emath"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564"
+source = "git+https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531f89717e461c0f387dd1f9649553f9321"
 dependencies = [
  "bytemuck",
  "serde",
@@ -3380,7 +3488,7 @@ dependencies = [
 [[package]]
 name = "epaint"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564"
+source = "git+https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531f89717e461c0f387dd1f9649553f9321"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -3407,7 +3515,11 @@ dependencies = [
 [[package]]
 name = "epaint_default_fonts"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564"
+source = "git+https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531f89717e461c0f387dd1f9649553f9321"
+dependencies = [
+ "brotli 9.1.3",
+ "brotli-decompressor 6.3.2",
+]
 
 [[package]]
 name = "equivalent"
@@ -3433,7 +3545,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3531,6 +3643,12 @@ name = "fearless_simd"
 version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b97b65636e5b9ef369943878ac74335ba1c55c1cb6adbf1e2c293c624248d693"
+
+[[package]]
+name = "fiat-crypto"
+version = "0.2.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "28dea519a9695b9977216879a3ebfddf92f1c08c05d984f8996aecd6ecdc811d"
 
 [[package]]
 name = "filetime"
@@ -4466,7 +4584,7 @@ dependencies = [
 [[package]]
 name = "hayro"
 version = "0.7.1"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "bytemuck",
  "hayro-interpret",
@@ -4489,14 +4607,14 @@ version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a14afde3344be69225fec4f6f44f6a219a3a492f9d8301eb25ef608fe4b7014c"
 dependencies = [
- "brotli",
+ "brotli 8.0.4",
  "hayro-postscript",
 ]
 
 [[package]]
 name = "hayro-interpret"
 version = "0.7.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "bitflags 2.13.2",
  "hayro-cmap",
@@ -4514,7 +4632,7 @@ dependencies = [
 [[package]]
 name = "hayro-jbig2"
 version = "0.3.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "fearless_simd",
  "hayro-ccitt",
@@ -4538,7 +4656,7 @@ checksum = "bc2d80da85f31c3fdc0366431f44cfd645a9da1e242ed1f4a61f213d9765660f"
 [[package]]
 name = "hayro-syntax"
 version = "0.7.2"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "flate2",
  "hayro-ccitt",
@@ -5249,9 +5367,9 @@ dependencies = [
 
 [[package]]
 name = "jpeg-encoder"
-version = "0.6.1"
+version = "0.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b454d911ac55068f53495488d8ccd0646eaa540c033a28ee15b07838afafb01f"
+checksum = "a0370574b86f7eca156b9f298392b5e69a23f8c86f3f865add60bbc2e79467a6"
 
 [[package]]
 name = "js-sys"
@@ -5631,7 +5749,7 @@ checksum = "d4a5ff6bcca6c4867b1c4fd4ef63e4db7436ef363e0ad7531d1558856bae64f4"
 [[package]]
 name = "linesweeper"
 version = "0.5.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "arrayvec",
  "kurbo 0.13.1",
@@ -5786,12 +5904,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "memo-map"
-version = "0.3.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5449c8c750f1a07ea702bbd212bd999fceece9b3d1508b17023b3e174583124b"
-
-[[package]]
 name = "memoffset"
 version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5852,11 +5964,10 @@ checksum = "d5848f5a9e8117cf94f2f90faac24a87ff81600ff8628c1e3deaab572e76bfa1"
 
 [[package]]
 name = "minijinja"
-version = "2.24.0"
+version = "3.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "86886cf6dbf4e614b19c9a1eec9775f021869d7eadde0fc73921a81b90c9b4c9"
+checksum = "509eeb2603a84eccabb4d75f6ec8ba23b46bbf441aaeb863d6b83a5887fd51e4"
 dependencies = [
- "memo-map",
  "serde",
 ]
 
@@ -5922,7 +6033,7 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "png 0.18.1",
  "thiserror 2.0.21",
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -6801,7 +6912,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7d8fae84b431384b68627d0f9b3b1245fcf9f46f6c0e3dc902e9dce64edd1967"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -7036,6 +7147,7 @@ dependencies = [
  "craft",
  "craft-cms",
  "craft-image-codecs",
+ "craft-nightly",
  "craft-svg",
  "craft-update",
  "craft-xml",
@@ -7667,6 +7779,7 @@ dependencies = [
  "photocraft-text",
  "photocraft-vector",
  "rayon",
+ "roxmltree 0.21.2",
  "rustc-hash 2.1.3",
  "serde",
  "serde_json",
@@ -7798,6 +7911,16 @@ dependencies = [
  "bindgen",
  "libspa-sys",
  "system-deps",
+]
+
+[[package]]
+name = "pkcs8"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f950b2377845cebe5cf8b5165cb3cc1a5e0fa5cfa3e1f7f55707d8fd82e0a7b7"
+dependencies = [
+ "der",
+ "spki",
 ]
 
 [[package]]
@@ -8039,7 +8162,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1ad9c5423459fa2f729b8d9235fab810aa29628b171467744fc86d21460ad70d"
 dependencies = [
  "anyhow",
- "itertools 0.13.0",
+ "itertools 0.15.0",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
@@ -8181,7 +8304,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -8241,6 +8364,9 @@ name = "rand_core"
 version = "0.6.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c"
+dependencies = [
+ "getrandom 0.2.17",
+]
 
 [[package]]
 name = "rand_core"
@@ -8765,7 +8891,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -8834,7 +8960,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -9524,7 +9650,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
 dependencies = [
  "libc",
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -9833,7 +9959,7 @@ dependencies = [
  "getrandom 0.4.3",
  "once_cell",
  "rustix 1.1.6",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -10092,9 +10218,9 @@ dependencies = [
 
 [[package]]
 name = "toml"
-version = "1.2.1+spec-1.1.0"
+version = "1.1.8+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d5755c51863cdac711f1956baf8eb9588e060755f7d3c4c979e70ea1e1f32cd7"
+checksum = "20489e00e4d8741d6be680764cc12e270655e375a20d1011e844a9c3379e678d"
 dependencies = [
  "indexmap",
  "serde_core",
@@ -10223,9 +10349,9 @@ dependencies = [
 
 [[package]]
 name = "tract-core"
-version = "0.23.9"
+version = "0.23.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bb76580817f14ceb9f054d3732c1d09575940e88fa5bbfc85c3eae34482bb089"
+checksum = "8799a9ad4034395973948b8cffc4c4d1248fc96dd2b408679eaccd15f6d7d944"
 dependencies = [
  "anyhow",
  "anymap3",
@@ -10253,9 +10379,9 @@ dependencies = [
 
 [[package]]
 name = "tract-data"
-version = "0.23.9"
+version = "0.23.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "27082b8906ef417d17a7da29beb6d9b42fdf5bb22bd83b7007f43039747a5121"
+checksum = "6b04003230c4a1b22e7ad8c185583f8a15331b460d501a64d2480e31fd6939c9"
 dependencies = [
  "anyhow",
  "downcast-rs 2.0.2",
@@ -10279,18 +10405,18 @@ dependencies = [
 
 [[package]]
 name = "tract-extra"
-version = "0.23.9"
+version = "0.23.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "40e75f452c7631a5f7b9993bb1a56895c3dc99125e9d14b2036430b1c621f01e"
+checksum = "6fc2c03c37e38cca8a2d1726941ab06a72c334d8381b2181ae029d113e13ad2d"
 dependencies = [
  "tract-nnef",
 ]
 
 [[package]]
 name = "tract-hir"
-version = "0.23.9"
+version = "0.23.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cc9b23e03b965c23ff4362b8cd062f21ccce2eeed40cb28a7f3715e8facf2984"
+checksum = "02ebc78950b54e7c565eb77fe8cbee951672cba4dcf43b0e6c0ed91e0410c002"
 dependencies = [
  "derive-new",
  "log",
@@ -10299,9 +10425,9 @@ dependencies = [
 
 [[package]]
 name = "tract-linalg"
-version = "0.23.9"
+version = "0.23.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ca57ed3a2f6293e7866c6ceed7c6ca3413b4e083a892a00a79f5e9b607154982"
+checksum = "5fd17d8527b69a6f2c17ccd027dd84329770099e2cb46746459ee42e42806972"
 dependencies = [
  "byteorder",
  "cc",
@@ -10323,9 +10449,9 @@ dependencies = [
 
 [[package]]
 name = "tract-nnef"
-version = "0.23.9"
+version = "0.23.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3bdfc2f17d10eaf04d27f7a2d7b45e3dc41ffd0bc6c1e48d87636d7e960d441d"
+checksum = "fdec7117f248d8243fecba656c3f6b60283c9012eb932d1fcc40e009789cad89"
 dependencies = [
  "byteorder",
  "erased-serde",
@@ -10342,9 +10468,9 @@ dependencies = [
 
 [[package]]
 name = "tract-onnx"
-version = "0.23.9"
+version = "0.23.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "43727ce75fcd18908927e6e1b47d043fe5606d8b85c8ea6aa36481406d37b24a"
+checksum = "16baa7c8d80bfd43cff4b287eedce660186e151b8d523694d42d10d79fc84613"
 dependencies = [
  "bytes",
  "derive-new",
@@ -10366,9 +10492,9 @@ dependencies = [
 
 [[package]]
 name = "tract-onnx-opl"
-version = "0.23.9"
+version = "0.23.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "080b33bcc1eb78a972cfb0f974acb7ce046901d9161f7a4a0369b88efa44b599"
+checksum = "8ff2e6a8daf63905ab610851dc67b68011cbb96dd5cfae4d7e1acefc52877bf0"
 dependencies = [
  "getrandom 0.4.3",
  "log",
@@ -10381,9 +10507,9 @@ dependencies = [
 
 [[package]]
 name = "tract-transformers"
-version = "0.23.9"
+version = "0.23.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "093f55e4086a09a241f3b379f8ebcfd9070c7dee208bb2d8faa4f4fcf75b6b39"
+checksum = "1ef0cd445fa1255e04b390c713a4b7730d5e84a7e911fb24988e4324297d595d"
 dependencies = [
  "float-ord",
  "rayon",
@@ -10470,7 +10596,7 @@ checksum = "f2f6fb2847f6742cd76af783a2a2c49e9375d0a111c7bef6f71cd9e738c72d6e"
 dependencies = [
  "memoffset",
  "tempfile",
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -10758,7 +10884,7 @@ dependencies = [
 [[package]]
 name = "vello_common"
 version = "0.0.8"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "bytemuck",
  "fearless_simd",
@@ -10806,7 +10932,7 @@ dependencies = [
 [[package]]
 name = "vello_cpu"
 version = "0.0.8"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 dependencies = [
  "bytemuck",
  "glifo 0.1.1",
@@ -11445,7 +11571,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -11743,7 +11869,7 @@ checksum = "d6bbff5f0aada427a1e5a6da5f1f98158182f26556f345ac9e04d36d0ebed650"
 [[package]]
 name = "winit"
 version = "0.30.13"
-source = "git+https://github.com/storytold/winit.git?rev=a517b3846ee8457d84ee4975110bfda6797c44dc#a517b3846ee8457d84ee4975110bfda6797c44dc"
+source = "git+https://github.com/storytold/winit.git?rev=f8b490f135ea439dd31aae100bb5591c63cb076f#f8b490f135ea439dd31aae100bb5591c63cb076f"
 dependencies = [
  "ahash",
  "android-activity",
@@ -12473,29 +12599,29 @@ dependencies = [
 [[patch.unused]]
 name = "egui_demo_lib"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564"
+source = "git+https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531f89717e461c0f387dd1f9649553f9321"
 
 [[patch.unused]]
 name = "egui_inspection"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564"
+source = "git+https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531f89717e461c0f387dd1f9649553f9321"
 
 [[patch.unused]]
 name = "egui_system_font_provider"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564"
+source = "git+https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531f89717e461c0f387dd1f9649553f9321"
 
 [[patch.unused]]
 name = "hayro-cmap"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 
 [[patch.unused]]
 name = "hayro-postscript"
 version = "0.1.0"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"
 
 [[patch.unused]]
 name = "krilla"
 version = "0.8.2"
-source = "git+https://github.com/techneissa/craft-libs?rev=761927ed30549e644cace2a7e5febc623d2561e5#761927ed30549e644cace2a7e5febc623d2561e5"
+source = "git+https://github.com/techneissa/craft-libs?rev=8a77fa4aed3b7618a09abe4ff696be31c86f7ce0#8a77fa4aed3b7618a09abe4ff696be31c86f7ce0"

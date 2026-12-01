@@ -15,12 +15,12 @@ Photoshop's look: the brush circle (it stays where the drag began) is filled wit
 
 ## Own files
 
-`crates/ui-egui/src/tools/brush_resize/press.rs` (the stand-in pointer and its test), `look.rs` (the label rows and the overlay alpha), `drag_tests.rs`
+`crates/ui-egui/src/tools/brush_resize/press.rs` (the stand-in pointer and its test), `look.rs` (the overlay alpha), `drag_tests.rs`
 
 ## Hooks in official files
 
-- `tools/brush_resize.rs`: `PaintResize` keeps `held: Option<press::Held>`; `press` creates it, `drag` and `release` pass the framework's `track` / `finish` the stand-in position, `cancel` drops it; `hud` takes the brush and shows `look::rows`; the preview tint alpha is `look::OVERLAY_ALPHA` (128, was 110); `mod look; mod press; mod drag_tests` lines.
-- `canvas/paint_tool.rs`: the `hud` call passes the brush.
+- `tools/brush_resize.rs`: `PaintResize` keeps `held: Option<press::Held>`; `press` creates it, `drag` and `release` pass the framework's `track` / `finish` the stand-in position, `cancel` drops it; `hud` uses the official readout rows (including Color Replacement and Background Eraser rows) and official 0.25 %/pt hardness rate; the preview tint alpha is `look::OVERLAY_ALPHA` (128, was 110); `mod look; mod press; mod drag_tests` lines.
+- `canvas/paint_tool.rs`: the `hud` call passes `(app, cx)` (official signature).
 - No change to storytold/craft-libs. The framework's `BrushResize` sets the values from the pointer's distance to the press, clamped, so turning back after an overshoot waits for the retrace. `Held` moves a stand-in pointer by the real pointer's travel inside the box where both values are within their limits, and gives that to `track`: the framework's own rule, so the preview, the rounding and the readout stay its.
 - Begin-on-press and the red falloff preview (solid hard, fading soft) are the official ones now.
 

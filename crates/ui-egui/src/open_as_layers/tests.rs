@@ -111,11 +111,15 @@ fn a_bad_manifest_or_no_usable_file_is_an_error_notice_and_no_document() {
     let mut app = PhotocraftApp::new(Session::new(), Services::default());
     let mut titles = Vec::new();
     for path in [wrong, newer, broken, empty, none] {
-        app.ui.notices.clear();
+        app.ui.status.clear();
+        app.ui.status_error = false;
         assert_eq!(app.open_paths(std::slice::from_ref(&path)), 0, "{path}");
-        let notice = app.ui.notices.last().unwrap_or_else(|| panic!("no notice for {path}"));
-        assert!(notice.tone == craft::theme::variant::Tone::Bad && notice.title.starts_with("Couldn't open"), "{}", notice.title);
-        titles.push(notice.title.clone());
+        assert!(app.ui.status_error && app.ui.status.starts_with("Couldn't open"), "{}", app.ui.status);
+        let alert =
+            app.framework.dialogs.open_dialogs().into_iter().rfind(|d| d.key.as_deref() == Some("alert")).unwrap_or_else(|| panic!("no alert for {path}"));
+        let msg = alert.fields.as_ref().and_then(|f| f["message"].as_str()).unwrap_or("");
+        assert_eq!(msg, app.ui.status);
+        titles.push(app.ui.status.clone());
     }
     assert!(titles[1].contains("newer PhotoCraft"), "{titles:?}");
     assert!(titles[4].contains("no file could be opened"), "{titles:?}");

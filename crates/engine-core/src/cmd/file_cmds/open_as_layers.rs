@@ -164,7 +164,7 @@ fn build(ctx: &JobCtx, paths: &[String], name: &str, raw_ppi: f64, intent: Inten
 
 fn open_as_layers(s: &mut Session, p: &Value) -> Result<Value> {
     let (paths, name) = parse(p)?;
-    let raw_ppi = s.prefs().raw_defaults.resolution;
+    let raw_ppi = f64::from(s.prefs().raw_defaults.resolution);
     let (intent, bpc) = (s.color().settings.intent(), s.color().settings.bpc);
     crate::jobs::run(
         s,

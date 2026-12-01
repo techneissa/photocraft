@@ -6,7 +6,7 @@ PhotoCraft takes the craft interface framework from [storytold/craft-libs](https
 
 ## Branch
 
-`photocraft-fork` in `techneissa/craft-libs`, started from official `a46af76c7c74dd8dd375d694baaef00d5ae836a2`. One small commit per patch; each change in code carries a `// fork: photocraft-fork, "<name>"` comment, so `git grep "fork: photocraft-fork"` lists them all.
+`photocraft-fork` in `techneissa/craft-libs`, started from official `475f6feb712bd2db2f235d9999be61c68477ae39`. One small commit per patch; each change in code carries a `// fork: photocraft-fork, "<name>"` comment, so `git grep "fork: photocraft-fork"` lists them all.
 
 ## Patches
 

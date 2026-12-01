@@ -244,6 +244,10 @@ pub fn base_rows(app: &PhotocraftApp) -> Vec<Row> {
     {
         item.label = "Merge Group".into();
     }
+    // Edit › Fade names the step it fades (#13803).
+    if let Some(item) = find(&mut rows, "edit.fade") {
+        item.label = photocraft_engine::edit_menu_cmds::fade_menu_label(&app.session);
+    }
     // The File quick-export command uses the format selected in Export Preferences.
     // On the web it intentionally downloads PNG until the quick-export service supports
     // the other formats; the Layer quick-export command also always produces PNG.
@@ -265,6 +269,12 @@ pub fn base_rows(app: &PhotocraftApp) -> Vec<Row> {
     // Smart Objects › Reveal in Finder names this platform's file manager (UI-217-19).
     if let Some(item) = find(&mut rows, "layer.smartObjects.revealInFinder") {
         item.label = reveal_label().into();
+    }
+    // Window › Arrange › New Window names the active document (#16888).
+    if let Some(st) = app.session.active()
+        && let Some(item) = find(&mut rows, "window.arrange.newWindowForDocument")
+    {
+        item.label = format!("New Window for {}", st.doc.name);
     }
     // File › Open Recent: a dynamic submenu of recently opened files, after Open as Smart Object… (#14053).
     if let Some(after) = rows.iter().position(|i| i.command.id == "file.openAsSmartObject").or_else(|| rows.iter().position(|i| i.command.id == "file.openAs"))
@@ -458,7 +468,9 @@ fn build(app: &PhotocraftApp) -> Built {
     // Production shows Language only in the macOS app menu.
     let pref = &app.session.prefs().interface.language;
     let choice = if pref == "auto" { LanguageChoice::Automatic } else { LanguageChoice::Code(pref.clone()) };
-    let language = LanguageMenu::from_i18n(i18n, choice).submenu(&words.set::<LanguageLabels>()).platforms(Platforms::MAC);
+    let lang_menu = LanguageMenu::from_i18n(i18n, choice);
+    let language = with_english(lang_menu.submenu(&words.set::<LanguageLabels>()), &lang_menu.submenu(&Words::english().set::<LanguageLabels>()))
+        .platforms(Platforms::MAC);
     put_in_window(&mut bar, language);
     let label = |s: &'static str| crate::i18n::tr(lang, s).to_string();
     let keys = |chord: &Chord| craft::ui::runtime::commands::holder(app.ctx(), chord);
