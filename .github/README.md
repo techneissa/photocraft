@@ -112,7 +112,8 @@
 
 **Fixes**
 - **Brush resize drag:** Control+Option+drag follows the pointer without sticking, with Photoshop's red brush preview and size label.
-- **Big PSDs:** a PSD needing more than 2 GB opens (the limit is half the Mac's memory), and Home shows its preview from the image saved inside it.
+- **Big PSDs:** a big PSD opens as long as the Mac's memory plus its scratch disk can hold it (it asks first when free memory is low), and Home shows its preview from the image saved inside it.
+- **Settings:** pages use the whole window, with OK and Cancel at the bottom; the AI Models page opens at once.
 - PSD files with many fonts open without a long wait.
 - Cropping with Delete Cropped Pixels off no longer quits the app.
 - A few official fixes taken early, for masks, the Polygonal Lasso and Select ▸ Modify.
