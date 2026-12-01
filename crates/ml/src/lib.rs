@@ -60,7 +60,8 @@ pub fn segment_subject_full_with(_: &Rgb, _: Cancel<'_>) -> Result<Vec<f32>, MlE
     Err(MlError::ModelMissing { model: Model::Birefnet, path: String::new() })
 }
 pub use store::{
-    Located, MODELS_DIR_VAR, Model, ModelFile, Source, disable_models, install_dir, model_location, model_path, model_present, models_dir, models_disabled,
+    Located, MODELS_DIR_VAR, Model, ModelFile, Source, disable_models, install_dir, model_location, model_path, model_present, model_source, models_dir,
+    models_disabled,
 };
 
 use std::fmt;

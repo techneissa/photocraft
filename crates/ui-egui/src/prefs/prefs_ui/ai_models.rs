@@ -2,7 +2,7 @@
 
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError};
 use std::time::Duration;
 
 use craft::theme::variant::Tone;
@@ -25,25 +25,39 @@ enum Phase {
 struct State {
     phase: Phase,
     error: Option<String>,
+    /// A download ended or a model was removed: the page looks at the folders again (see [`ModelJob::update`]).
+    stale: bool,
 }
+
+/// A SHA-256 check's answer, with the look it belongs to.
+type Verified = (u64, Option<Source>);
 
 struct ModelJob {
     model: Model,
     state: Arc<Mutex<State>>,
     cancel: Arc<AtomicBool>,
     confirm_remove: bool,
-    /// Which models folder holds the installed model.
+    /// Which models folder holds the installed model: the answer of the last look at the folders, not asked every frame.
     source: Option<Source>,
+    /// The folders have been looked at since the page opened.
+    checked: bool,
+    /// Counts the looks, so the answer of an older SHA-256 check is dropped.
+    epoch: u64,
+    /// The answer of the SHA-256 check running off the UI thread, with the look it belongs to.
+    verified: Arc<Mutex<Option<Verified>>>,
 }
 
 impl ModelJob {
     fn new(model: Model) -> Self {
         Self {
             model,
-            state: Arc::new(Mutex::new(State { phase: Phase::Idle, error: None })),
+            state: Arc::new(Mutex::new(State { phase: Phase::Idle, error: None, stale: false })),
             cancel: Arc::new(AtomicBool::new(false)),
             confirm_remove: false,
             source: None,
+            checked: false,
+            epoch: 0,
+            verified: Arc::new(Mutex::new(None)),
         }
     }
 
@@ -55,7 +69,33 @@ impl ModelJob {
         matches!(self.lock().phase, Phase::Downloading { .. })
     }
 
-    /// Only local presence is probed. Opening Preferences never starts a network request.
+    /// Looks at the folders when the page has not yet, or a download or Remove has ended since: `found` answers from
+    /// the file sizes at once; `verify` (the SHA-256 check of every file, hundreds of MB each) then runs on its own
+    /// thread and replaces that answer when it arrives. Between looks the page answers from `source`, so a frame
+    /// touches no file. Only local presence is probed: opening Preferences never starts a network request.
+    fn update(&mut self, ctx: &egui::Context, found: impl Fn(Model) -> Option<Source>, verify: Option<Verify>) {
+        if let Some((epoch, source)) = self.verified.lock().unwrap_or_else(PoisonError::into_inner).take()
+            && epoch == self.epoch
+        {
+            self.source = source;
+        }
+        if !self.active() && (!self.checked || std::mem::take(&mut self.lock().stale)) {
+            self.checked = true;
+            self.epoch += 1;
+            self.source = found(self.model);
+            if let (Some(verify), Some(_)) = (verify, self.source) {
+                let (model, epoch, inbox, ctx) = (self.model, self.epoch, Arc::clone(&self.verified), ctx.clone());
+                // A thread that cannot start leaves the answer from the sizes.
+                let _ = std::thread::Builder::new().name("photocraft-model-verify".into()).spawn(move || {
+                    let source = verify(model);
+                    *inbox.lock().unwrap_or_else(PoisonError::into_inner) = Some((epoch, source));
+                    ctx.request_repaint();
+                });
+            }
+        }
+        self.refresh(self.source.is_some());
+    }
+
     fn refresh(&mut self, installed: bool) {
         let mut state = self.lock();
         if !matches!(state.phase, Phase::Downloading { .. }) {
@@ -93,6 +133,7 @@ impl ModelJob {
             };
             let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| download(model, &progress, &|| cancel.load(Ordering::Relaxed))));
             let mut state = state.lock().unwrap_or_else(PoisonError::into_inner);
+            state.stale = true;
             match result {
                 Ok(Ok(_)) => state.phase = Phase::Installed,
                 Ok(Err(MlError::Cancelled)) => state.phase = Phase::Idle,
@@ -136,6 +177,7 @@ impl ModelJob {
             Ok(()) => {
                 state.phase = Phase::Idle;
                 state.error = None;
+                state.stale = true;
             }
             Err(error) => state.error = Some(error.to_string()),
         }
@@ -145,13 +187,21 @@ impl ModelJob {
 /// The id of the page in the Settings window.
 pub(super) const PAGE: &str = "aiModels";
 
+/// The check of a model's files against their published SHA-256, which runs off the UI thread.
+type Verify = fn(Model) -> Option<Source>;
+
+fn verify_files(model: Model) -> Option<Source> {
+    photocraft_ml::model_location(model).map(|l| l.source)
+}
+
 pub(super) struct Runtime {
     rows: Vec<ModelJob>,
+    verify: Option<Verify>,
 }
 
 impl Default for Runtime {
     fn default() -> Self {
-        Self { rows: Model::ALL.into_iter().map(ModelJob::new).collect() }
+        Self { rows: Model::ALL.into_iter().map(ModelJob::new).collect(), verify: Some(verify_files) }
     }
 }
 
@@ -224,20 +274,23 @@ pub(super) fn page(ui: &mut egui::Ui, runtime: &mut Runtime, draft: &mut Setting
     show(ui, runtime);
 }
 
-/// Whether this computer has the macOS Vision cutout (Mac only).
+/// Whether this computer has the macOS Vision cutout (Mac only). Asked once per app run: the page draws every frame.
 fn vision_available() -> bool {
-    #[cfg(target_os = "macos")]
-    {
-        photocraft_macvision::available()
-    }
-    #[cfg(not(target_os = "macos"))]
-    {
-        false
-    }
+    static AVAILABLE: OnceLock<bool> = OnceLock::new();
+    *AVAILABLE.get_or_init(|| {
+        #[cfg(target_os = "macos")]
+        {
+            photocraft_macvision::available()
+        }
+        #[cfg(not(target_os = "macos"))]
+        {
+            false
+        }
+    })
 }
 
 pub(super) fn show(ui: &mut egui::Ui, runtime: &mut Runtime) {
-    show_with(ui, runtime, |model| photocraft_ml::model_location(model).map(|l| l.source));
+    show_with(ui, runtime, photocraft_ml::model_source);
 }
 
 /// The macOS Vision row: built into the system, so it has no download.
@@ -253,8 +306,7 @@ fn vision_row(ui: &mut egui::Ui) {
 fn show_with(ui: &mut egui::Ui, runtime: &mut Runtime, found: impl Fn(Model) -> Option<Source>) {
     vision_row(ui);
     for row in &mut runtime.rows {
-        row.source = found(row.model);
-        row.refresh(row.source.is_some());
+        row.update(ui.ctx(), &found, runtime.verify);
         let state = row.lock().clone();
         ui.push_id(row.model, |ui| {
             ui.separator();
@@ -424,6 +476,46 @@ mod tests {
         assert!(job.lock().error.is_none());
     }
 
+    /// The page answers from its last look at the folders, and looks again once a download or Remove has ended, so a
+    /// removed model says Not installed and a downloaded one says Installed.
+    #[test]
+    fn the_page_looks_at_the_folders_once_and_again_after_a_download_or_remove() {
+        use std::sync::atomic::AtomicUsize;
+        let (looks, on_disk) = (AtomicUsize::new(0), AtomicBool::new(true));
+        let found = |_| {
+            looks.fetch_add(1, Ordering::Relaxed);
+            on_disk.load(Ordering::Relaxed).then_some(Source::Shared)
+        };
+        let ctx = egui::Context::default();
+        let mut job = ModelJob::new(Model::Lama);
+        for _ in 0..3 {
+            job.update(&ctx, found, None);
+        }
+        assert_eq!(job.lock().phase, Phase::Installed);
+        assert_eq!(looks.load(Ordering::Relaxed), 1, "frames after the first answer from the last look");
+        // Remove: the folders are looked at again and now hold nothing.
+        on_disk.store(false, Ordering::Relaxed);
+        job.remove_with(|_| Ok(()));
+        job.remove_with(|_| Ok(()));
+        job.update(&ctx, found, None);
+        assert_eq!((job.lock().phase.clone(), job.source), (Phase::Idle, None));
+        // Download: the same, with the model on disk again.
+        on_disk.store(true, Ordering::Relaxed);
+        assert!(job.start_with(|_, _, _| Ok(PathBuf::from("fake-model"))));
+        wait_for(&job, |s| s.stale);
+        job.update(&ctx, found, None);
+        assert_eq!((job.lock().phase.clone(), job.source), (Phase::Installed, Some(Source::Shared)));
+        // A SHA-256 check that finds the files wrong takes the row back to Not installed, off the UI thread.
+        let mut job = ModelJob::new(Model::Lama);
+        job.update(&ctx, |_| Some(Source::Shared), Some(|_| None));
+        let deadline = Instant::now() + Duration::from_secs(10);
+        while job.lock().phase != Phase::Idle {
+            assert!(Instant::now() < deadline, "the check did not report");
+            std::thread::sleep(Duration::from_millis(1));
+            job.update(&ctx, |_| panic!("no new look"), None);
+        }
+    }
+
     #[test]
     fn separate_models_run_concurrently_and_survive_closing_preferences() {
         let mut app = crate::PhotocraftApp::new(photocraft_engine::Session::new(), Default::default());
@@ -513,7 +605,7 @@ mod tests {
 
     /// Renders every row as installed in the folder `found` names; returns the harness.
     fn installed_page(found: impl Fn(Model) -> Option<Source> + 'static) -> egui_kittest::Harness<'static> {
-        let mut runtime = Runtime::default();
+        let mut runtime = Runtime { verify: None, ..Runtime::default() };
         let mut harness = egui_kittest::Harness::new_ui(move |ui| {
             if ui.ctx().cumulative_pass_nr() == 0 {
                 crate::PhotocraftApp::setup_context(ui.ctx(), Default::default());
@@ -541,7 +633,7 @@ mod tests {
         assert_eq!(confirm_remove_label(Some(Source::Shared)), "Remove for Every ArtCraft App?");
         assert_eq!(confirm_remove_label(Some(Source::Custom)), "Confirm remove");
         // On the page: the first click only asks, and the asking button names every app.
-        let mut runtime = Runtime::default();
+        let mut runtime = Runtime { verify: None, ..Runtime::default() };
         for row in &mut runtime.rows {
             row.lock().phase = Phase::Installed;
             row.confirm_remove = true;
