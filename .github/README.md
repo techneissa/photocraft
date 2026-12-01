@@ -115,6 +115,7 @@
 - **Big PSDs:** a big PSD opens as long as the Mac's memory plus its scratch disk can hold it (it asks first when free memory is low), and Home shows its preview from the image saved inside it.
 - **Settings:** pages use the whole window, with OK and Cancel at the bottom; the AI Models page opens at once.
 - PSD files with many fonts open without a long wait.
+- **16-bit PSDs in Finder:** Quick Look shows them right (the flattened picture is saved uncompressed at 16 bits), and big PSDs ask for far less memory to open.
 - Cropping with Delete Cropped Pixels off no longer quits the app.
 - A few official fixes taken early, for masks, the Polygonal Lasso and Select ▸ Modify.
 
