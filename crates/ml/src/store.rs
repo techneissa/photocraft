@@ -292,15 +292,24 @@ pub fn model_location(model: Model) -> Option<Located> {
 /// [`model_location`] takes seconds the first time); the model's loader still goes through
 /// [`model_location`]. `false` while [`models_disabled`].
 pub fn model_present(model: Model) -> bool {
+    model_source(model).is_some()
+}
+
+/// Which models folder holds every file of `model` at the published size, like [`model_present`] (sizes only, no
+/// SHA-256: it answers at once, so a window can ask it while it opens). `None` while [`models_disabled`].
+pub fn model_source(model: Model) -> Option<Source> {
     if models_disabled() {
-        return false;
+        return None;
     }
     let files = model.files();
-    !files.is_empty()
-        && Roots::current()
-            .candidates(model.id())
-            .into_iter()
-            .any(|(dir, _)| files.iter().all(|f| std::fs::metadata(dir.join(f.name)).is_ok_and(|m| m.len() == f.size)))
+    if files.is_empty() {
+        return None;
+    }
+    Roots::current()
+        .candidates(model.id())
+        .into_iter()
+        .find(|(dir, _)| files.iter().all(|f| std::fs::metadata(dir.join(f.name)).is_ok_and(|m| m.len() == f.size)))
+        .map(|(_, source)| source)
 }
 
 /// The first file of the installed `model`, if it is installed (see [`model_location`]).

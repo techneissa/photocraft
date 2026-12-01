@@ -1861,20 +1861,30 @@ fn shown_page(app: &PhotocraftApp) -> String {
 }
 
 #[test]
-fn preferences_steps_pages_with_prev_and_next_and_has_no_apply() {
+fn preferences_steps_pages_with_previous_and_next_in_the_footer() {
     use egui_kittest::kittest::Queryable;
     let (_, files) = app_with_store();
     let mut h = prefs_harness(&files, "general", vec2(1280.0, 800.0), |_| {});
-    assert!(h.query_by_label("Apply").is_none(), "the reference application's window has no Apply button");
+    // Previous and Next sit in the footer and stop at the ends: Previous is off on the first page.
     h.get_by_label("Next").click();
     h.run_steps(2);
     let next = shown_page(h.state());
     assert_ne!(next, "general", "Next leaves the first page");
-    h.get_by_label("Prev").click();
+    h.get_by_label("Previous").click();
     h.run_steps(2);
     assert_eq!(shown_page(h.state()), "general");
-    h.get_by_label("Prev").click();
+    let mut last = shown_page(h.state());
+    for _ in 0..64 {
+        h.get_by_label("Next").click();
+        h.run_steps(2);
+        let page = shown_page(h.state());
+        if page == last {
+            break;
+        }
+        last = page;
+    }
+    assert_ne!(last, "general", "Next walks to the last page");
+    h.get_by_label("Previous").click();
     h.run_steps(2);
-    assert_ne!(shown_page(h.state()), next, "Prev on the first page wraps to the last, not the second");
-    assert_ne!(shown_page(h.state()), "general");
+    assert_ne!(shown_page(h.state()), last, "Previous leaves the last page");
 }

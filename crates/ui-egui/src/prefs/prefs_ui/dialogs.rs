@@ -214,9 +214,11 @@ impl StackDialog for PrefsDialog {
             |set| set.words = Some(WordsOverride::Replace(words)),
             |ui| {
                 PreferencesWindow::new(Bind::bound(&mut self.state))
-                    // The reference application's layout: framed page list and groups, OK, Cancel, Prev and Next
-                    // in a column at the right (#17014).
-                    .layout(PreferencesLayout::Classic)
+                    // fork: the page fills the window and OK, Apply and Cancel sit in the footer, with Previous and Next;
+                    // the official `Classic` layout (#17014) put them in a column at the right and left half the window
+                    // empty (fork/settings-layout.md).
+                    .layout(PreferencesLayout::Paged)
+                    .page_steps()
                     .remember(SaveKey::new("photocraft.preferences"))
                     .show(ui, &mut with_custom)
             },

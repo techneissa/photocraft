@@ -32,3 +32,7 @@ cargo test -p photocraft-ml
 ## After the craft UI merge (2026-11-27)
 
 Works: Settings › AI Models is a page of the craft Settings window (`prefs_ui/ai_models.rs`, drawn by `custom_rows.rs` as a custom page): the Select Subject and Object Selection engine choices, the macOS Vision row and one row per model (state, Download, Remove). The two engine rows are hidden on the Tools page. Downloads live in `Runtime::ai_models` (shared with the window), so closing the window leaves them running. Edit ▸ Remove Subject is in the menu (`menus/items.rs`, after Content-Aware Fill). Rebuild: nothing.
+
+## Settings speed (2026-12-02)
+
+`prefs_ui/ai_models.rs` answers from a cached look at the folders (`ModelJob::update`: file sizes via `photocraft_ml::model_source` on the first frame and after a download or Remove ends; the SHA-256 check of `model_location` runs on its own thread and corrects the row) and asks `vision_available()` once per app run. Before, every frame hashed every model file. See [settings-layout.md](settings-layout.md). The ml hook is `model_source` in `crates/ml/src/store.rs` and `lib.rs`.
