@@ -301,8 +301,12 @@ def main() -> None:
     ap.add_argument("--part", default=f"1/{GROUPS}")
     ap.add_argument("--summary", action="store_true", help="print the whole plan")
     ap.add_argument("--metadata", help="a saved `cargo metadata --no-deps` file instead of running cargo")
+    ap.add_argument("--features-of", nargs="+", metavar="PACKAGE", help="print what `--features` takes for these packages (fork/build_slot.py)")
     args = ap.parse_args()
     pkgs = workspace_packages(load_metadata(args.metadata))
+    if args.features_of:
+        print(",".join(features_for([p for p in args.features_of if p in pkgs], pkgs)))
+        return
     changed = [] if args.full else parse_changed(sys.stdin.read())
     scope, names = affected(changed, pkgs, force_full=args.full)
     part, total = parse_part(args.part)
