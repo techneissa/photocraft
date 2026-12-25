@@ -47,7 +47,8 @@ Local folder: `~/Documents/workspace/gitClones/photocraft`. Git remembers how a 
 3. Add tests. Check in batches:
    - after each change, and once more at the end of the round: only the tests of the code it touched
      (`fork/cargo.sh test -p <crate> --lib <filter>`), `fork/cargo.sh clippy -p <crate> --all-targets -- -D warnings` for the crates it
-     touched (the known official lints below excepted), and `cargo fmt --all --check`;
+     touched, and `cargo fmt --all --check`; a whole package with nextest
+     ([fork/known-failures.md](fork/known-failures.md));
    - the full suite runs on GitHub, not on this Mac: Fork CI (`fork-ci.yml`, `fork/ci.sh`: the steps of
      `cargo xtask ci` on Linux) runs on every push to `custom` (once per batch; not on pull requests), and skips the tests in
      `fork/known-failures.txt`, so a red run is a new failure. Check it with

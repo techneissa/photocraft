@@ -1,0 +1,22 @@
+# Tests that fail on a Mac every time, one per line: <package> <test path>. fork/cargo.sh leaves them out
+# (fork/known-failures.md). This list only shrinks: when a test passes, delete its line. Never add one.
+
+# What each prints is in techneissa/photocraft#55. Each fails on two Macs, alone too.
+photocraft-automation mcp_wait::a_waited_command_reports_progress_serves_other_calls_and_cancels_cleanly
+photocraft-automation workspace::tests::trusted_root_names_are_not_validated_as_relative_request_names
+photocraft-cli batch::tests::batch_inputs_recognize_gimp_xcf_names_but_not_arbitrary_gzip
+photocraft-engine-core allocation::tests::read_file_within_reads_a_path_that_is_not_utf8
+photocraft-ui-egui chrome_settle_trials::the_menu_keys_open_a_menu_after_a_dialog_closes_with_escape
+photocraft-ui-egui control::tests::an_injected_shortcut_asks_the_automation_policy
+photocraft-ui-egui dialogs::color_range_ui::tests::opens_and_previews_in_the_full_app_without_a_gpu
+photocraft-ui-egui dialogs::discard_ui::tests::window_close_goes_through_once_the_window_device_is_lost
+photocraft-ui-egui dialogs::discard_ui::tests::window_close_goes_through_when_nothing_is_unsaved_or_it_was_confirmed
+photocraft-ui-egui input::hold_keys::tests::cmd_alt_drag_duplicates_the_layer_then_moves_the_copy
+photocraft-ui-egui input::hold_keys::tests::space_after_an_alt_tap_or_f10_pans_and_opens_no_menu
+photocraft-ui-egui input::touch_twins::tests::a_tap_opens_a_menu_title_every_time
+photocraft-ui-egui lifecycle_tests::a_step_that_switches_the_document_delivers_the_rest_of_its_request
+photocraft-ui-egui menus::appearance_menu_trials::a_theme_clicked_in_the_window_menu_shows_it
+photocraft-ui-egui system_locale::native_first_launch_follows_os_ui_preferences
+photocraft-ui-egui tools::type_tool::canvas_tests::multi_layer_formatting::options_font_family_preserves_peer_faces_and_batches_layer_flags
+photocraft-ui-egui transform_controls_pointer_tests::skew_control_corner_on_editable_type_slides_the_whole_edge
+xtask scorecard::tests::staleness_check_and_determinism

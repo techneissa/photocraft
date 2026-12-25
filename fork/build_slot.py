@@ -10,7 +10,9 @@ takes another worktree's finished crate for this one's. This script:
    repo's own crates again. The outside libraries (most of the work) stay built;
 3. turns on the features the whole app uses for the crates named with -p, as Fork CI does. `--no-default-features`
    and `--all-features` switch that off;
-4. runs at low priority, with 4 compile jobs (CARGO_BUILD_JOBS overrides).
+4. on a Mac, leaves out the tests known to fail there (fork/known_failures_mac.py) and says how many;
+5. runs at low priority, with 4 compile jobs (CARGO_BUILD_JOBS overrides). The full check, `xtask ci`, has the Mac's
+   number of jobs, and is stopped after FULL_CHECK_MINUTES.
 
 A program it built lies in the slot, and the next agent may replace it: start it with `fork/cargo.sh run`.
 Tests: `python3 -I fork/test_build_slot.py`.
@@ -18,6 +20,7 @@ Tests: `python3 -I fork/test_build_slot.py`.
 
 import fcntl
 import os
+import platform
 import re
 import signal
 import subprocess
@@ -27,6 +30,9 @@ from pathlib import Path
 
 SLOTS = 3
 JOBS = "4"
+# The longest of the 25 full checks that ended by themselves took 55 minutes, on a busy Mac; most took 10 to 25. A third
+# on top is room for a worse day. A check that needs more hangs, or shares the Mac with too much.
+FULL_CHECK_MINUTES = 75
 RESTED = 1800  # seconds: a slot unused for so long goes to another worktree before an empty slot is filled
 NOTE = ".last-worktree"
 HELD = "FORK_BUILD_SLOT"  # set for cargo and what it starts, so a nested call uses the slot it is in
@@ -90,7 +96,8 @@ def take_slot(folder, me):
 def refresh(root, slot, me):
     """Makes cargo build this worktree's code when the slot holds another's."""
     note = slot / NOTE
-    if read_note(slot) == me:
+    last = read_note(slot)
+    if last == me:
         os.utime(note)
         return
     note.unlink(missing_ok=True)  # stopped halfway, the next call starts over
@@ -100,7 +107,8 @@ def refresh(root, slot, me):
         if name and os.path.isfile(path) and not os.path.islink(path):
             os.utime(path)
     note.write_text(me, encoding="utf-8")
-    say(f"{slot.name} held another worktree's code: this repo's crates are built again")
+    if last:
+        say(f"{slot.name} held another worktree's code: this repo's crates are built again")
 
 
 def packages(args):
@@ -132,6 +140,17 @@ def with_features(root, args):
     return [*own, "--features", features, *args[len(own):]] if features else args
 
 
+def leave_out_known_failures(root, env):
+    """Makes the list of known failures cargo's test runner, and refuses a list that grew."""
+    script = root / "fork/known_failures_mac.py"
+    if sys.platform != "darwin" or not script.exists():
+        return
+    if (check := subprocess.run([sys.executable, "-I", str(script), "--check"], check=False)).returncode:
+        sys.exit(check.returncode)
+    machine = {"arm64": "AARCH64"}.get(platform.machine(), "X86_64")
+    env[f"CARGO_TARGET_{machine}_APPLE_DARWIN_RUNNER"] = f"python3 -I {script}"
+
+
 def folder_of(args):
     """Where cargo looks for the repo: beside `--manifest-path`, else the current folder."""
     for i, a in enumerate(args):
@@ -142,12 +161,20 @@ def folder_of(args):
     return Path(".")
 
 
-def run(cmd, env, *keep):
-    """Runs cargo, passes on a stop signal, and returns its exit code."""
-    child = subprocess.Popen(cmd, env=env, preexec_fn=lambda: os.nice(10), pass_fds=[f.fileno() for f in keep])
+def run(cmd, env, *keep, minutes=None):
+    """Runs cargo and returns its exit code. A stop signal, or the end of `minutes`, stops cargo and all it started."""
+    child = subprocess.Popen(
+        cmd, env=env, preexec_fn=lambda: os.nice(10), pass_fds=[f.fileno() for f in keep], start_new_session=True
+    )
     for s in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
-        signal.signal(s, lambda n, _frame: child.send_signal(n))
-    code = child.wait()
+        signal.signal(s, lambda n, _frame: os.killpg(child.pid, n))
+    try:
+        code = child.wait(minutes and minutes * 60)
+    except subprocess.TimeoutExpired:
+        os.killpg(child.pid, signal.SIGKILL)
+        child.wait()
+        say(f"stopped after {minutes:g} minutes, the limit of the full check; it has no result")
+        return 124
     return 128 - code if code < 0 else code
 
 
@@ -156,6 +183,7 @@ def main(args):
         sys.exit("usage: fork/cargo.sh <cargo arguments>, for example: fork/cargo.sh test -p <crate> --lib <filter>")
     root = Path(git(folder_of(args), "rev-parse", "--show-toplevel").decode().strip()).resolve()
     env = dict(os.environ)
+    leave_out_known_failures(root, env)
     if env.get(HELD) and env.get("CARGO_TARGET_DIR") == env[HELD]:
         return run(["cargo", *with_features(root, args)], env)
     common = git(root, "rev-parse", "--path-format=absolute", "--git-common-dir").decode().strip()
@@ -164,8 +192,10 @@ def main(args):
     with lock:
         refresh(root, slot, me)
         env[HELD] = env["CARGO_TARGET_DIR"] = str(slot)
-        env.setdefault("CARGO_BUILD_JOBS", JOBS)
-        code = run(["cargo", *with_features(root, args)], env, lock)
+        full = args[:2] == ["xtask", "ci"]
+        if not full:
+            env.setdefault("CARGO_BUILD_JOBS", JOBS)
+        code = run(["cargo", *with_features(root, args)], env, lock, minutes=FULL_CHECK_MINUTES if full else None)
         fcntl.flock(lock, fcntl.LOCK_UN)  # also for a program cargo left running
         return code
 
