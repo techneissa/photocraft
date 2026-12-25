@@ -1,17 +1,16 @@
 # GitHub builds the app
 
-The workflow `.github/workflows/fork-build.yml` (Actions ▸ Fork build) builds on every push to `custom` and
-on Mondays at 08:17, and runs by hand. On Monday, and on a hand run with the box **merge** ticked, it first merges the
-official update into `custom` the same way the script does (a push never merges: the official update comes once a
-week, techneissa, 2026-11-05). Then it builds the Mac app with the
+The workflow `.github/workflows/fork-build.yml` (Actions ▸ Fork build) builds on every push to `custom`, and runs by
+hand. Nothing merges the official update on a schedule: it is merged only when techneissa asks. A hand run with the box
+**merge** ticked first merges it into `custom` the same way the script does; a push never merges. Then it builds the Mac app with the
 fonts of the official release (craft-fonts at `release.yml`'s `craft-fonts-ref`), and publishes it as the release
 [`custom-build`](https://github.com/techneissa/photocraft/releases/tag/custom-build) (its notes name the commit).
-The update script downloads it (above). A merge that clashes is left out: the run builds `custom` as it is and warns; the Monday agent writes the clash into the issue "Upstream merge pending". The run pushes its merge with the secret `FORK_PUSH_TOKEN`, the fine-grained token "BuildCraft forks"
+The update script downloads it (above). A merge that clashes is left out: the run builds `custom` as it is and warns. The run pushes its merge with the secret `FORK_PUSH_TOKEN`, the fine-grained token "BuildCraft forks"
 (Contents and Workflows: read and write): GitHub's own token may not push an official update that changes a
 workflow file. Without the secret it uses GitHub's own token.
 
 The workflow `.github/workflows/fork-ci.yml` (Actions ▸ Fork CI) runs the official Linux gate (the steps of
-`cargo xtask ci`, through `fork/ci.sh`) on every push to `custom`, the Monday upstream merge included, but not on pull requests
+`cargo xtask ci`, through `fork/ci.sh`) on every push to `custom`, a merged official update included, but not on pull requests
 (techneissa, 2026-11-03: a batch of PRs is merged and tested once), so the full suite runs on GitHub and not on this Mac (the fork is public, so GitHub's runners are free).
 It skips the accepted failures in `fork/known-failures.txt`, so a red run is a new failure: fix it, or add the test
 there with a `#` line saying why. A pull request tests only the packages it can affect (`fork/affected.py`: the
