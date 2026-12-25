@@ -1,0 +1,11 @@
+{
+  "fork": "techneissa/photocraft",
+  "news": null,
+  "watch": [
+    {"what": "Version", "path": "Cargo.toml", "pattern": "^version = \"([^\"]+)\"", "why": "The fork's own crates take the new number in `Cargo.lock`."},
+    {"what": "craft-libs commit", "path": "Cargo.toml", "pattern": "craft-libs(?:\\.git)?\", rev = \"([0-9a-f]+)\"", "why": "Our changes in craft-libs go on the new commit first (`fork/craft-libs.md`)."},
+    {"what": "egui commit", "path": "Cargo.toml", "pattern": "storytold/egui(?:\\.git)?\", rev = \"([0-9a-f]+)\"", "why": "Every panel is drawn by it."},
+    {"what": "Translations commit", "path": "craft-i18n.rev", "pattern": "([0-9a-f]{40})", "why": "Tests of the languages need it checked out (`fork/i18n.md`)."},
+    {"what": "Rust version", "path": "rust-toolchain.toml", "pattern": "channel = \"([^\"]+)\"", "why": "The Mac needs it before the first build."}
+  ]
+}
