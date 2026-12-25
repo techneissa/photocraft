@@ -1,9 +1,7 @@
 # The features
 
-One line per feature, newest last; each links to its `fork/<slug>.md`. Feature branches do not edit this
-file: the batch on `custom` adds each merged feature's line (FORK.md step 6), so pull requests never clash
-here. GitHub's pull request merge ignores `.gitattributes`' `merge=union`; a local `git merge` keeps both
-lines. Add a line at the end; never reorder or rewrap the others.
+Older features, one line each. A newer feature has no line here: its `fork/<slug>.md` has a `List:` line under its title, and
+`fork/features.sh` prints this list and those lines together. Never add a line here: two branches would clash on it.
 
 - [Open as Layers](open-as-layers.md): opens the photos of a LightCraft `.pcstack` file as the layers of one new document. Branch `feat/open-as-layers`.
 - [Transform live blend](transform-live-blend.md): Free Transform, Warp, Puppet Warp and Perspective Warp show the moving layer with its blend mode, opacity and mask. Branch `feat/transform-live-blend`.

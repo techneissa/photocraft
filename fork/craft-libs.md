@@ -27,12 +27,19 @@ PhotoCraft takes the craft interface framework from [storytold/craft-libs](https
 
 ## Move to a new upstream rev
 
-1. In a clone of `techneissa/craft-libs`: `git fetch origin` (the official repo), `git switch photocraft-fork`.
-2. `git rebase <new official rev>`. Each patch is a few lines in a different file, so a clash is a moved line: keep the official change and put the patch back.
+At each official update (`fork/upstream.py start` stops and names the branch it needs):
+
+1. In `$WORKSPACE/repos/craft-libs` (there `origin` is the official repo, `fork` is techneissa's):
+   `git fetch origin && git switch -c photocraft/fork-on-<first 8 of the new rev> <new rev>`.
+2. Cherry-pick the patches from the branch before it (the first time from `photocraft-fork`). Each patch is a few lines in a
+   different file, so a clash is a moved line: keep the official change and put the patch back. When the official rev has the
+   change (or an equivalent), leave the patch out, and drop its row above and the fork code that used it.
 3. Build the crates you touched: `cargo check -p craft-ui-contract -p craft-ui-widgets -p craft-ui-patterns`.
-4. `git push --force-with-lease fork photocraft-fork` (a rebased branch; nobody else works on it).
-5. In PhotoCraft, set every craft-libs `rev` in `Cargo.toml`, `crates/engine-core/Cargo.toml` and `crates/ipp/Cargo.toml` to the new head of `photocraft-fork`, and `cargo update -w`.
-6. When the official rev has the change (or an equivalent), drop its commit during the rebase and its row above, and the fork code that used it. When no patch is left, point the dependencies back at `storytold/craft-libs` and delete this file.
+4. `git push fork photocraft/fork-on-<first 8 of the new rev>`. The branch before it stays: older builds name its commits.
+5. In PhotoCraft `python3 -I fork/upstream.py start <commit>` finds that branch by its name. It leaves the dependency lines as
+   official has them and writes the block at the end of `Cargo.toml` that sends them to the fork's branch
+   (`fork/craft-libs-patch.py`). For a new commit on the same branch, by hand: `python3 -I fork/craft-libs-patch.py <head>`,
+   then `cargo metadata --format-version 1 >/dev/null`. The lock must name one craft-libs source only.
 
 ## Tests
 
