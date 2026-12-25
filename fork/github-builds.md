@@ -34,3 +34,19 @@ input, on here, that also caches the workspace crates' compiled code; merged fro
 The official project's other workflows (Docs, FreeBSD, Nix, Packaging lint, Perf nightly, Release, SonarCloud,
 Windows arm64) are switched off in this fork: the official project runs them. A workflow the official project
 adds later starts switched on; switch it off in Actions unless it is wanted here.
+
+## No Mac was free
+
+GitHub gives a build up when it finds no Mac within 15 minutes; the run then fails without a single step. The workflow
+`.github/workflows/fork-build-again.yml` (Actions ▸ Fork build again) starts such a run again after ten minutes, at most four
+times, and only while it builds the newest commit of `custom` ([no-mac.py](no-mac.py)). It waits on a Linux machine. After
+that the run stays red: start it by hand (Actions ▸ Fork build ▸ Re-run). A build that had a Mac and failed is not started
+again: read its log.
+
+## What waits upstream
+
+The workflow `.github/workflows/upstream-watch.yml` (Actions ▸ Upstream watch) runs once a day, and by hand. It writes the
+issue **What waits upstream**: how many official changes wait, which known trouble spots they touch
+(`fork/upstream-watch.json` lists them), which files would clash, which fork features those files belong to, and what looks
+worth having. When neither side changed, it writes nothing. It never merges and pushes nothing: its token may only read the
+code and write issues. It runs on a Linux machine. The page: `python3 -I fork/upstream-watch.py mine/custom origin/main`.
