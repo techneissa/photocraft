@@ -46,8 +46,9 @@ Local folder: `~/Documents/workspace/gitClones/photocraft`. Git remembers how a 
    a state field). Never reformat, rename or move official code. This is what keeps updates conflict-free.
 3. Add tests. Check in batches:
    - after each change, and once more at the end of the round: only the tests of the code it touched
-     (`cargo test -p <crate> --lib <filter>`), `cargo clippy -p <crate> --all-targets -- -D warnings` for the crates it
-     touched (the known official lints below excepted), and `cargo fmt --all --check`;
+     (`fork/cargo.sh test -p <crate> --lib <filter>`), `fork/cargo.sh clippy -p <crate> --all-targets -- -D warnings` for the crates it
+     touched, and `cargo fmt --all --check`; a whole package with nextest
+     ([fork/known-failures.md](fork/known-failures.md));
    - the full suite runs on GitHub, not on this Mac: Fork CI (`fork-ci.yml`, `fork/ci.sh`: the steps of
      `cargo xtask ci` on Linux) runs on every push to `custom` (once per batch; not on pull requests), and skips the tests in
      `fork/known-failures.txt`, so a red run is a new failure. Check it with
@@ -69,12 +70,14 @@ Local folder: `~/Documents/workspace/gitClones/photocraft`. Git remembers how a 
    its own new tests, and Fork CI tests `custom` after the push; techneissa, 2026-11-03); when GitHub's Fork build of that commit is
    done, run `update-photocraft.sh`, which then downloads the app instead of building it.
 
-**Lanes on this Mac** (techneissa, 2026-11-02): at most 3 feature lanes at a time. Each lane takes a free slot
-1, 2 or 3 and builds with `export CARGO_TARGET_DIR=$WORKSPACE/repos/photocraft/target/lane-<slot>` in place of
-`AGENTS.md`'s `target/agent-<name>`; one lane per slot at a time. The slot's build folder stays after the lane, so
-the next lane's new worktree recompiles only what differs. Measured 2026-11-02 on `photocraft`: clean build in an
-empty folder 537 crates, 6 min (22 min with the Mac's load near 100); a new worktree on a used slot 6 crates,
-100 s; a one-file change 10 s. sccache gave no hits across worktrees and was removed.
+**Builds on this Mac.** `fork/cargo.sh test -p <crate> --lib <filter>` in place of `cargo test …`; the same for `clippy`,
+`check`, `build`, `run` and `xtask`. It takes one of three build folders (`target/slot-1` to `slot-3` of the main
+checkout), holds it until cargo ends, and waits when all are taken. The outside libraries stay built from task to task
+(a clean build of `photocraft` compiles 537 crates in 6 to 22 min). When another worktree used the folder last, it has
+this repo's own crates built again, so a test never runs another worktree's code. It adds the features Fork CI uses
+(`heif`), and builds at low priority. Nobody gives out slots, sets `CARGO_TARGET_DIR` or touches sources by hand. Start
+a program it built with `fork/cargo.sh run`: the file in the slot may be replaced by the next task's. At most 3 feature
+lanes at a time. How: [fork/build_slot.py](fork/build_slot.py); its test: `python3 -I fork/test_build_slot.py`.
 
 ## The features
 

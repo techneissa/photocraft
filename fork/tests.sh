@@ -26,5 +26,5 @@ if $list; then
 fi
 printf '%s\n' "$cmds" | while IFS= read -r c; do
   echo "\$ $c"
-  sh -c "$c" </dev/null
+  sh -c "fork/cargo.sh ${c#cargo }" </dev/null
 done

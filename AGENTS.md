@@ -94,7 +94,8 @@ Conventions and paths:
 - Contributor credits: `docs/contributors.md`.
 - Dev log: `log/devlog.md` (local, gitignored). `plan/` is an optional local notebook.
 - Screenshots of a PR's change go in the PR description. `docs/images/` holds only images a doc shows.
+- **Building on a Mac.** Every cargo command that builds goes through `fork/cargo.sh <cargo arguments>`, in every worktree and in the main checkout: `fork/cargo.sh test -p <crate>`. It picks the build folder, makes sure the code tested is your own, and turns on the app's features; set no `CARGO_TARGET_DIR` yourself (`FORK.md`, Builds on this Mac).
 - **No timing tests (techneissa, 2026-11-05).** A test never passes or fails on how long something took: no `elapsed() < …`, ms or frame budgets, speed ratios, or sleeps as the assertion. Wait on a condition (a gate, a polled state with a generous timeout that only guards against a hang). Measuring belongs in benches and `cargo xtask perf`.
-- **Quick changes.** When techneissa calls a change quick or fast, the lane reads only the files the brief names, takes no pictures, runs `cargo check -p <crate>`, `cargo fmt` and only the tests it adds or changes, once, then opens the PR without waiting for CI. A full lane run costs about 40 minutes for a five-minute edit.
+- **Quick changes.** When techneissa calls a change quick or fast, the lane reads only the files the brief names, takes no pictures, runs `fork/cargo.sh check -p <crate>`, `cargo fmt` and only the tests it adds or changes, once, then opens the PR without waiting for CI. A full lane run costs about 40 minutes for a five-minute edit.
 
 Docs: `docs/contributing.md` (repository guide, document list, picking work, adding a command), `docs/development.md`, `docs/architecture.md`.
